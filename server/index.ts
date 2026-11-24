@@ -23,7 +23,7 @@ function setupApp({ remotionBundleUrl }: { remotionBundleUrl: string }) {
 
   // Host renders on /renders
  
-  app.use(express.json());
+  app.use(express.json({ limit: "10mb" }));
 
   // Endpoint to create a new job
   app.post("/renders", async (req, res) => {
