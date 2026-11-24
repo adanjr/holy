@@ -61,6 +61,7 @@ type SceneAsset = {
   volume?: number;
   hasAudio?: boolean;
   muted?: boolean;
+  fitMode?: "COVER" | "STRETCH";
   animationData?: any;
   effects?: SceneEffect[];
 };
@@ -188,7 +189,7 @@ const ImageAsset = ({ asset, fps }: { asset: SceneAsset; fps: number }) => {
       style={{
         width: "100%",
         height: "100%",
-        objectFit: "cover",
+        objectFit: asset.fitMode === "STRETCH" ? "fill" : "cover",
         display: "block",
         transformOrigin: "center center",
         willChange: "transform",
@@ -250,6 +251,7 @@ export const Scene = ({
         volume: a.volume ?? 0.2,
         hasAudio: a.hasAudio ?? true,
         muted: a.muted ?? false,
+        fitMode: a.fitMode === "STRETCH" ? "STRETCH" : "COVER",
         animationData:
           a.animationEffect?.data ||
           a.animationData ||
