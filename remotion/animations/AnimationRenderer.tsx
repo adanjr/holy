@@ -10,6 +10,10 @@ import {
 import { AnimatedBarChart } from "./charts/AnimatedBarChart";
 import { AnimatedLineChart } from "./charts/AnimatedLineChart";
 import { AnimatedDonutChart } from "./charts/AnimatedDonutChart";
+import { AnimatedRankingChart } from "./charts/AnimatedRankingChart";
+import { AnimatedStackedBarChart } from "./charts/AnimatedStackedBarChart";
+import { AnimatedComparisonChart } from "./charts/AnimatedComparisonChart";
+import { AnimatedAreaChart } from "./charts/AnimatedAreaChart";
 import { WebScroller } from "./web/WebScroller";
 import { MapboxRoute } from "./maps/MapboxRoute";
 import { MapboxPoints } from "./maps/MapboxPoints";
@@ -41,6 +45,7 @@ import { BulletListSlide } from "./content/BulletListSlide";
 import { SideBySideComparison } from "./content/SideBySideComparison";
 import { FramedFootage } from "./content/FramedFootage";
 import { VideoSplit } from "./content/VideoSplit";
+import { FocusBubbles } from "./content/FocusBubbles";
 import { ProfessionalVideoEffects } from "./ProfessionalVideoEffects";
 import { themes } from "../../lib/themes";
 import { getVisualization } from "../../lib/animations/catalog";
@@ -172,6 +177,18 @@ export const AnimationRenderer: React.FC<AnimationRendererProps> = ({
             animation={animationProps}
           />
         );
+
+      case "ranking-chart":
+        return <AnimatedRankingChart title={resolved.title} data={resolved.data} meta={resolved.meta} theme={resolvedTheme} animation={animationProps} />;
+
+      case "stacked-bar-chart":
+        return <AnimatedStackedBarChart title={resolved.title} data={resolved.data} meta={resolved.meta} theme={resolvedTheme} animation={animationProps} />;
+
+      case "comparison-chart":
+        return <AnimatedComparisonChart title={resolved.title} data={resolved.data} meta={resolved.meta} theme={resolvedTheme} animation={animationProps} />;
+
+      case "area-chart":
+        return <AnimatedAreaChart title={resolved.title} data={resolved.data} meta={resolved.meta} theme={resolvedTheme} animation={animationProps} />;
 
       case "article-scroll":
       case "web":
@@ -437,6 +454,9 @@ export const AnimationRenderer: React.FC<AnimationRendererProps> = ({
 
       case "video-split":
         return <VideoSplit data={resolved.data || {}} animation={animationProps} theme={resolvedTheme} />;
+
+      case "focus-bubbles":
+        return <FocusBubbles data={resolved.data || {}} animation={animationProps} theme={resolvedTheme} />;
 
       case "framed-footage":
         return <FramedFootage data={resolved.data || {}} animation={animationProps} theme={resolvedTheme} />;

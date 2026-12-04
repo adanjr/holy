@@ -53,6 +53,38 @@ export const visualizationCatalog: VisualizationDefinition[] = [
       "Display the 2025 marketing budget split: Social Media 40%, Video 30%, Search 20%, and Events 10%. Reveal each segment clockwise and show its label and percentage.",
   },
   {
+    id: "chart.area",
+    legacyType: "area-chart",
+    family: "chart",
+    label: "Area",
+    description: "Show cumulative change over time.",
+    promptExample: "Show monthly growth from 3.2 in January to 3.4 in February, 4.1 in March, and 4.8 in April.",
+  },
+  {
+    id: "chart.stacked-bar",
+    legacyType: "stacked-bar-chart",
+    family: "chart",
+    label: "Stacked Bars",
+    description: "Compare totals and their component series.",
+    promptExample: "Compare quarterly sales split between online and retail channels using stacked bars.",
+  },
+  {
+    id: "chart.comparison",
+    legacyType: "comparison-chart",
+    family: "chart",
+    label: "Comparison",
+    description: "Make small differences between values easy to see.",
+    promptExample: "Compare customer ratings of 3.2, 3.4, 4.1, and 4.3 while preserving every decimal.",
+  },
+  {
+    id: "chart.ranking",
+    legacyType: "ranking-chart",
+    family: "chart",
+    label: "Ranking",
+    description: "Order categories by value and show their exact differences.",
+    promptExample: "Rank the five products by revenue and animate each exact value.",
+  },
+  {
     id: "map.route",
     legacyType: "map-route",
     family: "map",
@@ -253,6 +285,18 @@ export const visualizationCatalog: VisualizationDefinition[] = [
     acceptsAssets: true,
     promptExample:
       "Present the three selected images as Innovation, Growth, and Global Reach. Introduce the panels one at a time from left to right, then hold all three together with their labels.",
+  },
+  {
+    id: "content.focus-bubbles",
+    legacyType: "focus-bubbles",
+    family: "media",
+    label: "Focus Bubbles",
+    description: "Use one full-screen image with one to four circular subject callouts.",
+    requiresAssets: 2,
+    acceptsAssets: true,
+    promptPlaceholder: "Optional context for the main image and highlighted subjects",
+    promptExample:
+      "Use the first image as the full-screen context. Show the people or products from the remaining selected images in circular callouts at the bottom right.",
   },
   {
     id: "content.video-split",
